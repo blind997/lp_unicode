@@ -27,6 +27,15 @@ import jwt from "jsonwebtoken";
          password: hashedPassword,
          role: role === "Seller" ? "Seller" : "Buyer"
         });
+         try {
+            await sendEmail(
+                newUser.email,
+                "Login Successful",
+                `${newUser.name} registered succesfully`
+            );
+            }  catch (error) {
+    console.log("Registration email failed:", error.message);
+    }
         return res.status(201).json({
             message: "User registered successfully",
             user: {
