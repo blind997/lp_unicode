@@ -1,6 +1,7 @@
 import User from "../models/user.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import sendEmail from "../config/mail.js";
  const register = async (req, res) => {
     try {
         const { name, email, password, role} = req.body;
